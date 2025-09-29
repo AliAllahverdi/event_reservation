@@ -2,10 +2,14 @@
 
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Web\ReservationController;
+use App\Http\Controllers\Web\HomeController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/event/{event}', [HomeController::class, 'show'])->name('event.details');
+
 Route::prefix('admin')->name('admin.')->group(function () {
-	
+
 	Route::resource('events', EventController::class);
 });
 

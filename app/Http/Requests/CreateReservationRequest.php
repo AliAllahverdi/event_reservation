@@ -22,7 +22,13 @@ class CreateReservationRequest extends FormRequest
 					return $query->where('status', 'active');
 				})
 			],
-			'seat_id' => [
+			'seat_ids' => [
+				'required',
+				'array',
+				'min:1',
+				'max:10'
+			],
+			'seat_ids.*' => [
 				'required',
 				'integer',
 				'exists:seats,id'
@@ -59,8 +65,10 @@ class CreateReservationRequest extends FormRequest
 		return [
 			'event_id.required' => 'Event seçilməlidir.',
 			'event_id.exists' => 'Seçilən event mövcud deyil və ya aktiv deyil.',
-			'seat_id.required' => 'Oturacaq seçilməlidir.',
-			'seat_id.exists' => 'Seçilən oturacaq mövcud deyil.',
+			'seat_ids.required' => 'Ən azı bir yer seçilməlidir.',
+			'seat_ids.min' => 'Ən azı bir yer seçilməlidir.',
+			'seat_ids.max' => 'Maksimum 10 yer seçə bilərsiniz.',
+			'seat_ids.*.exists' => 'Seçilən yerlərdən biri mövcud deyil.',
 			'first_name.required' => 'Ad mütləqdir.',
 			'first_name.min' => 'Ad ən azı 2 hərfdən ibarət olmalıdır.',
 			'first_name.regex' => 'Ad yalnız hərflərdən ibarət ola bilər.',

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Interfaces\EventServiceInterface;
 use App\Models\Event;
 use App\Exceptions\EventException;
+use App\Enums\EventType;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
@@ -25,6 +26,15 @@ class EventService implements EventServiceInterface
 	{
 		return Event::where('status', 'active')
 			->where('event_date', '>', now())
+			->orderBy('event_date')
+			->get();
+	}
+
+	public function getActiveEventsByType(EventType $type): Collection
+	{
+		return Event::where('status', 'active')
+			->where('event_date', '>', now())
+			->where('type', $type)
 			->orderBy('event_date')
 			->get();
 	}

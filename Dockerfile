@@ -21,7 +21,7 @@ COPY . /var/www/html
 
 COPY --chown=www-data:www-data . /var/www/html
 
-RUN composer install --no-dev --optimize-autoloader
+RUN composer install --optimize-autoloader
 
 RUN mkdir -p /var/www/html/storage/logs \
     && mkdir -p /var/www/html/bootstrap/cache \

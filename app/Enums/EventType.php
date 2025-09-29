@@ -8,6 +8,7 @@ enum EventType: string
 	case TEATR = 'teatr';
 	case KONFERENS = 'konferens';
 	case SEMINAR = 'seminar';
+	case XEYRIYYE = 'xeyriyyə';
 	case DIGER = 'digər';
 	
 	public function label(): string
@@ -17,6 +18,7 @@ enum EventType: string
 			self::TEATR => 'Teatr',
 			self::KONFERENS => 'Konferens',
 			self::SEMINAR => 'Seminar',
+			self::XEYRIYYE => 'Xeyriyyə İşləri',
 			self::DIGER => 'Digər',
 		};
 	}

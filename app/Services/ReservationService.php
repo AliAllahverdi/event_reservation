@@ -24,31 +24,48 @@ class ReservationService implements ReservationServiceInterface
 	{
 		return DB::transaction(function () use ($reservationData) {
 			$event = $this->eventService->findById($reservationData['event_id']);
-			$seat = $this->seatService->findById($reservationData['seat_id']);
-			
-			$this->validateReservation($event, $seat);
-			
-			if (!$this->seatService->isSeatAvailableForEvent($seat, $event)) {
-				throw new ReservationException("Bu oturacaq artıq rezerv edilib və ya bu event üçün mövcud deyil.");
-			}
-			
+			$seatIds = $reservationData['seat_ids'];
+
+			// Validate event first
+			$this->validateEventForReservation($event);
+
+			// Check if user already has reservation for this event
 			if ($this->hasExistingReservation($reservationData)) {
 				throw new ReservationException("Bu şəxs artıq həmin event üçün rezervasiya etmiş.");
 			}
-			
-			$reservation = $this->createReservationRecord($reservationData);
-			
-			$event->decreaseAvailableSeats();
-			
-			$this->seatService->reserveSeatForEvent($seat, $event);
-			
-			Log::info('Rezervasiya uğurla yaradıldı', [
-				'reservation_id' => $reservation->id,
+
+			// Validate all seats
+			$seats = $this->validateAndGetSeats($seatIds, $event);
+
+			// Check if enough seats available
+			if (count($seatIds) > $event->available_seats) {
+				throw new ReservationException("Kifayət qədər boş yer yoxdur. Mövcud: {$event->available_seats} yer");
+			}
+
+			$reservations = collect();
+
+			// Create reservation for each seat
+			foreach ($seatIds as $seatId) {
+				$seat = $seats->firstWhere('id', $seatId);
+
+				$reservation = $this->createReservationRecord($reservationData, $seatId);
+				$reservations->push($reservation);
+
+				$this->seatService->reserveSeatForEvent($seat, $event);
+			}
+
+			// Update available seats count
+			$event->decrement('available_seats', count($seatIds));
+
+			Log::info('Çoxlu rezervasiya uğurla yaradıldı', [
+				'reservation_count' => count($seatIds),
 				'event_id' => $event->id,
-				'seat_id' => $seat->id
+				'seat_ids' => $seatIds,
+				'customer' => $reservationData['first_name'] . ' ' . $reservationData['last_name']
 			]);
-			
-			return $reservation;
+
+			// Return first reservation (they all have same customer info)
+			return $reservations->first();
 		});
 	}
 	
@@ -70,19 +87,37 @@ class ReservationService implements ReservationServiceInterface
 		});
 	}
 	
-	private function validateReservation(Event $event, Seat $seat): void
+	private function validateEventForReservation(Event $event): void
 	{
 		if ($event->status !== 'active') {
 			throw new ReservationException("Bu event aktiv deyil.");
 		}
-		
+
 		if ($event->isFullyBooked()) {
 			throw new ReservationException("Bu event üçün bütün yerlər dolub.");
 		}
-		
+
 		if ($event->event_date->isPast()) {
 			throw new ReservationException("Keçmiş event üçün rezervasiya edilə bilməz.");
 		}
+	}
+
+	private function validateAndGetSeats(array $seatIds, Event $event): Collection
+	{
+		$seats = Seat::whereIn('id', $seatIds)->get();
+
+		if ($seats->count() !== count($seatIds)) {
+			throw new ReservationException("Seçilən yerlərdən bəziləri mövcud deyil.");
+		}
+
+		// Check if all seats are available for this event
+		foreach ($seats as $seat) {
+			if (!$this->seatService->isSeatAvailableForEvent($seat, $event)) {
+				throw new ReservationException("'{$seat->full_seat_number}' nömrəli yer artıq rezerv edilib və ya bu event üçün mövcud deyil.");
+			}
+		}
+
+		return $seats;
 	}
 	
 	private function hasExistingReservation(array $data): bool
@@ -94,15 +129,16 @@ class ReservationService implements ReservationServiceInterface
 			->exists();
 	}
 	
-	private function createReservationRecord(array $data): Reservation
+	private function createReservationRecord(array $data, int $seatId): Reservation
 	{
 		return Reservation::create([
 			'event_id' => $data['event_id'],
-			'seat_id' => $data['seat_id'],
+			'seat_id' => $seatId,
 			'first_name' => $data['first_name'],
 			'last_name' => $data['last_name'],
 			'phone' => $data['phone'],
 			'id_number' => $data['id_number'],
+			'status' => 'confirmed',
 			'reserved_at' => now(),
 		]);
 	}

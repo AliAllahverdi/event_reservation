@@ -1,5 +1,6 @@
 *.log
 .DS_Store
+.package-lock.json
 .env
 .env.backup
 .env.production

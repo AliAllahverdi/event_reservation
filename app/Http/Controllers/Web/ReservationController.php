@@ -65,12 +65,18 @@ class ReservationController extends Controller
 	public function store(CreateReservationRequest $request): RedirectResponse
 	{
 		try {
-			$reservation = $this->reservationService->createReservation($request->validated());
-			
+			$validatedData = $request->validated();
+			$reservation = $this->reservationService->createReservation($validatedData);
+
+			$seatCount = count($validatedData['seat_ids']);
+			$successMessage = $seatCount > 1
+				? "Rezervasiya uğurla yaradıldı! {$seatCount} bilet rezerv edildi."
+				: "Rezervasiya uğurla yaradıldı!";
+
 			return redirect()
-				->route('admin.reservations.show', $reservation)
-				->with('success', 'Rezervasiya uğurla yaradıldı!');
-			
+				->route('reservations.show', $reservation)
+				->with('success', $successMessage);
+
 		} catch (ReservationException $e) {
 			return redirect()
 				->back()
