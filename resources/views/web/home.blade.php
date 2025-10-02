@@ -54,7 +54,7 @@
                 <h1 class="text-xl font-bold text-gray-900">Xeyriyyə İşləri</h1>
             </div>
             <div class="flex items-center space-x-4">
-                <a href="/admin/events" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700">
+                <a href="{{route('login')}}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700">
                     Admin Panel
                 </a>
             </div>
@@ -65,8 +65,8 @@
 <!-- Hero Section -->
 <section class="charity-gradient hero-pattern text-white py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl font-bold mb-4">Xeyriyyə İşlərinə Dəstək Ol</h1>
-        <p class="text-xl mb-8">Xeyriyyə tədbirlərində iştirak edərək yaxşı işlərə töhfə ver</p>
+        <h1 class="text-4xl font-bold mb-4 text-black">Xeyriyyə İşlərinə Dəstək Ol</h1>
+        <p class="text-xl mb-8 text-black">Xeyriyyə tədbirlərində iştirak edərək yaxşı işlərə töhfə ver</p>
     </div>
 </section>
 

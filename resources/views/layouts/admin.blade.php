@@ -36,11 +36,11 @@
         </div>
 
         <nav class="mt-6">
-            <a href="/"
-               class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="fas fa-home w-5"></i>
-                <span class="ml-3">Ana Səhifə</span>
-            </a>
+{{--            <a href="/"--}}
+{{--               class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">--}}
+{{--                <i class="fas fa-home w-5"></i>--}}
+{{--                <span class="ml-3">Ana Səhifə</span>--}}
+{{--            </a>--}}
 
             <a href="{{ route('admin.events.index') }}"
                class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.events.*') ? 'active' : '' }}">
@@ -48,17 +48,17 @@
                 <span class="ml-3">Eventlər</span>
             </a>
 
-            <a href="/"
-               class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}">
-                <i class="fas fa-ticket-alt w-5"></i>
-                <span class="ml-3">Rezervasiyalar</span>
-            </a>
+{{--            <a href="/"--}}
+{{--               class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}">--}}
+{{--                <i class="fas fa-ticket-alt w-5"></i>--}}
+{{--                <span class="ml-3">Rezervasiyalar</span>--}}
+{{--            </a>--}}
 
-            <a href="/"
-               class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.seats.*') ? 'active' : '' }}">
-                <i class="fas fa-chair w-5"></i>
-                <span class="ml-3">Yerlər</span>
-            </a>
+{{--            <a href="/"--}}
+{{--               class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition {{ request()->routeIs('admin.seats.*') ? 'active' : '' }}">--}}
+{{--                <i class="fas fa-chair w-5"></i>--}}
+{{--                <span class="ml-3">Yerlər</span>--}}
+{{--            </a>--}}
 
             <div class="border-t my-4"></div>
 
@@ -67,6 +67,14 @@
                 <i class="fas fa-globe w-5"></i>
                 <span class="ml-3">Sayta Keç</span>
             </a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="sidebar-link flex items-center px-6 py-3 text-gray-700 hover:bg-blue-50 transition w-full text-left">
+                    <i class="fas fa-sign-out-alt w-5"></i>
+                    <span class="ml-3">Çıxış</span>
+                </button>
+            </form>
         </nav>
     </aside>
 
