@@ -7,7 +7,7 @@ use App\Models\Event;
 use App\Exceptions\EventException;
 use App\Enums\EventType;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class EventService implements EventServiceInterface
 {
@@ -41,11 +41,9 @@ class EventService implements EventServiceInterface
 	
 	public function createEvent(array $eventData): Event
 	{
-		$event = Event::create($eventData);
+		$eventData['available_seats'] = $eventData['max_capacity'];
 		
-		$event->update(['available_seats' => $event->max_capacity]);
-		
-		return $event;
+		return Event::create($eventData);
 	}
 	
 	public function getAllEventsPaginated(int $perPage = 15): LengthAwarePaginator

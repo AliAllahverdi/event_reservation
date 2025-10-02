@@ -38,8 +38,6 @@ class SeatService implements SeatServiceInterface
 	public function getAvailableSeatsForEvent(Event $event): Collection
 	{
 		return $event->availableSeats()
-			->orderBy('row_number')
-			->orderBy('seat_number')
 			->get();
 	}
 }

@@ -31,6 +31,26 @@ class Event extends Model
 		'type' => EventType::class
 	];
 	
+	
+	protected static function booted()
+	{
+		static::creating(function ($event) {
+			if (is_null($event->available_seats)) {
+				$event->available_seats = $event->max_capacity;
+			}
+		});
+		
+		static::created(function ($event) {
+			$freeSeats = Seat::whereDoesntHave('events')
+				->limit($event->max_capacity)
+				->get();
+			
+			foreach ($freeSeats as $seat) {
+				$event->seats()->attach($seat->id, ['status' => 'available']);
+			}
+		});
+	}
+	
 	public function seats(): BelongsToMany
 	{
 		return $this->belongsToMany(Seat::class, 'event_seats')

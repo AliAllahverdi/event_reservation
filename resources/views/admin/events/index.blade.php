@@ -6,9 +6,9 @@
     <div class="flex justify-between items-center mb-6">
         <h2 class="text-3xl font-bold text-gray-800">Eventlər</h2>
         <div class="flex space-x-3">
-            <a href="{{ route('admin.events.trashed') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition duration-200">
+           {{-- <a href="{{ route('admin.events.trashed') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition duration-200">
                 <i class="fas fa-trash mr-2"></i>Silinənlər
-            </a>
+            </a>--}}
             <a href="{{ route('admin.events.create') }}" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition duration-200 shadow-lg">
                 <i class="fas fa-plus mr-2"></i>Yeni Event
             </a>
@@ -102,10 +102,10 @@
                                    class="text-yellow-600 hover:text-yellow-900 transition duration-150">
                                     <i class="fas fa-edit mr-1"></i>Redaktə
                                 </a>
-                                <a href="{{ route('admin.reservations.create', ['event_id' => $event->id]) }}"
-                                   class="text-green-600 hover:text-green-900 transition duration-150">
-                                    <i class="fas fa-plus mr-1"></i>Rezervasiya
-                                </a>
+{{--                                <a href="{{ route('admin.reservations.create', ['event_id' => $event->id]) }}"--}}
+{{--                                   class="text-green-600 hover:text-green-900 transition duration-150">--}}
+{{--                                    <i class="fas fa-plus mr-1"></i>Rezervasiya--}}
+{{--                                </a>--}}
                                 @if($event->reservations()->where('status', 'confirmed')->count() === 0)
                                     <form action="{{ route('admin.events.destroy', $event) }}" method="POST" class="inline">
                                         @csrf
