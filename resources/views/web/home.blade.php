@@ -54,9 +54,15 @@
                 <h1 class="text-xl font-bold text-gray-900">Xeyriyyə İşləri</h1>
             </div>
             <div class="flex items-center space-x-4">
-                <a href="{{route('login')}}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700">
-                    Admin Panel
-                </a>
+                @if(session('admin_logged_in'))
+                    <a href="{{ route('admin.events.index') }}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700">
+                        Admin Panel
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700">
+                        Admin Login
+                    </a>
+                @endif
             </div>
         </div>
     </nav>

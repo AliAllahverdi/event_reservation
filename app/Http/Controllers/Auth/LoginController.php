@@ -21,6 +21,7 @@ class LoginController extends Controller
 		
 		if ($request->email === 'admin@example.com' && $request->password === 'password') {
 			session(['admin_logged_in' => true]);
+			session(['admin_email' => $request->email]);
 			return redirect()->route('admin.events.index');
 		}
 		
@@ -32,6 +33,8 @@ class LoginController extends Controller
 	public function logout(Request $request)
 	{
 		session()->forget('admin_logged_in');
+		session()->forget('admin_email');
+		session()->flush(); // Bütün session-u təmizlə
 		return redirect()->route('home');
 	}
 }

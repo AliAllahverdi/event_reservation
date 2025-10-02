@@ -89,10 +89,13 @@
                                 Maksimum Tutum <span class="text-red-500">*</span>
                             </label>
                             @if($event->reservations()->where('status', 'confirmed')->count() > 0)
+                                <!-- Disabled input göstərmək üçün -->
                                 <input type="number"
                                        value="{{ $event->max_capacity }}"
                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
                                        disabled>
+                                <!-- Hidden input form göndərmək üçün -->
+                                <input type="hidden" name="max_capacity" value="{{ $event->max_capacity }}">
                                 <p class="mt-1 text-sm text-gray-500">Aktiv rezervasiyalar olduğu üçün dəyişdirilə bilməz</p>
                             @else
                                 <input type="number"
